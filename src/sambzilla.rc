@@ -1,0 +1,101 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP ICON "sambzilla.ico"
+
+1 24 "sambzilla.manifest"
+
+/* teksty ustawiane w kodzie (U()), aby dzialaly na kazdej stronie kodowej Win9x */
+IDD_INPUT DIALOG 0, 0, 230, 66
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "SambZilla"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "", IDC_PROMPT, 7, 7, 216, 10
+    EDITTEXT        IDC_TEXT, 7, 20, 216, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 118, 43, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 173, 43, 50, 14
+END
+
+IDD_EXISTS DIALOG 0, 0, 260, 118
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "SambZilla"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "", IDC_PROMPT, 7, 7, 246, 60
+    DEFPUSHBUTTON   "1", IDC_OVER, 7, 76, 78, 14
+    PUSHBUTTON      "2", IDC_OVERALL, 91, 76, 78, 14
+    PUSHBUTTON      "3", IDC_RESUME, 175, 76, 78, 14
+    PUSHBUTTON      "4", IDC_SKIP, 7, 96, 78, 14
+    PUSHBUTTON      "5", IDC_SKIPALL, 91, 96, 78, 14
+    PUSHBUTTON      "6", IDCANCEL, 175, 96, 78, 14
+END
+
+IDD_SITES DIALOG 0, 0, 330, 232
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "SambZilla"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "", IDC_S_L0, 7, 7, 110, 9
+    LISTBOX         IDC_S_LIST, 7, 18, 110, 184, LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    PUSHBUTTON      "", IDC_S_NEW, 7, 208, 52, 14
+    PUSHBUTTON      "", IDC_S_DEL, 65, 208, 52, 14
+    LTEXT           "", IDC_S_L1, 127, 9, 66, 9
+    EDITTEXT        IDC_S_NAME, 197, 7, 126, 13, ES_AUTOHSCROLL
+    LTEXT           "", IDC_S_L2, 127, 27, 66, 9
+    EDITTEXT        IDC_S_HOST, 197, 25, 126, 13, ES_AUTOHSCROLL
+    LTEXT           "", IDC_S_L3, 127, 45, 66, 9
+    EDITTEXT        IDC_S_PORT, 197, 43, 40, 13, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "", IDC_S_L4, 127, 63, 66, 9
+    EDITTEXT        IDC_S_USER, 197, 61, 126, 13, ES_AUTOHSCROLL
+    LTEXT           "", IDC_S_L5, 127, 81, 66, 9
+    EDITTEXT        IDC_S_PASS, 197, 79, 126, 13, ES_AUTOHSCROLL | ES_PASSWORD
+    AUTOCHECKBOX    "", IDC_S_SAVEPASS, 197, 95, 126, 10
+    AUTOCHECKBOX    "", IDC_S_ENC, 197, 108, 126, 10
+    AUTOCHECKBOX    "", IDC_S_SMB3, 197, 121, 126, 10
+    LTEXT           "", IDC_S_L6, 127, 139, 66, 9
+    EDITTEXT        IDC_S_PATH, 197, 137, 126, 13, ES_AUTOHSCROLL
+    LTEXT           "", IDC_S_L7, 127, 157, 66, 9
+    EDITTEXT        IDC_S_LDIR, 197, 155, 126, 13, ES_AUTOHSCROLL
+    LTEXT           "", IDC_S_NOTE, 127, 174, 196, 27
+    DEFPUSHBUTTON   "", IDC_S_CONNECT, 155, 208, 54, 14
+    PUSHBUTTON      "", IDOK, 212, 208, 54, 14
+    PUSHBUTTON      "", IDCANCEL, 269, 208, 54, 14
+END
+
+/* komunikaty na Win9x z czcionka srodkowoeuropejska; uklad liczy msg_proc() */
+IDD_MSG DIALOG 0, 0, 200, 60
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "SambZilla"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "", IDC_M_ICON, "STATIC", SS_ICON, 7, 7, 20, 20
+    LTEXT           "", IDC_PROMPT, 35, 7, 150, 20, SS_NOPREFIX
+    DEFPUSHBUTTON   "", IDOK, 40, 40, 50, 14
+    PUSHBUTTON      "", IDCANCEL, 100, 40, 50, 14
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x4
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904E4"
+        BEGIN
+            VALUE "CompanyName", "SambZilla\0"
+            VALUE "FileDescription", "SambZilla - SMB2/SMB3 client for Windows 95-XP\0"
+            VALUE "FileVersion", "1.0.0\0"
+            VALUE "InternalName", "sambzilla\0"
+            VALUE "OriginalFilename", "sambzilla.exe\0"
+            VALUE "ProductName", "SambZilla\0"
+            VALUE "ProductVersion", "1.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
